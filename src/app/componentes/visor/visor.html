@@ -1,0 +1,97 @@
+<dialog
+  #dialogo
+  aria-labelledby="titulo-visor"
+  [class.en-marcha]="enMarcha()"
+  [style.--color]="color()"
+  [style.--duracion]="segundos + 's'"
+  (close)="cerrado.emit()"
+>
+  <div class="superior">
+    <p class="contador">{{ indice() + 1 }} de {{ imagenes().length }}</p>
+
+    @if (hayVarias()) {
+      <button type="button" class="pase" (click)="alternarPase()">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          @if (enMarcha()) {
+            <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+          } @else {
+            <path d="M8 5l11 7-11 7z" />
+          }
+        </svg>
+        {{ enMarcha() ? 'Pausar' : 'Reproducir' }}
+      </button>
+    }
+
+    <button type="button" class="cerrar" autofocus (click)="cerrar()">
+      <svg class="linea" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+      Cerrar
+    </button>
+  </div>
+
+  <div class="escenario" appDeslizar (haciaIzquierda)="siguiente()" (haciaDerecha)="anterior()">
+    <!-- Con @for y track, Angular crea la imagen de nuevo al cambiar y así se repite la animación.
+         La miniatura se ve de fondo mientras carga la grande. -->
+    @for (imagen of [actual()]; track imagen.id) {
+      <img
+        [src]="imagen.grande"
+        [alt]="imagen.alt"
+        [style.background-image]="'url(' + imagen.miniatura + ')'"
+      />
+      <span class="progreso"></span>
+    }
+
+    @if (hayVarias()) {
+      <button
+        type="button"
+        class="flecha anterior"
+        aria-label="Imagen anterior"
+        (click)="anterior()"
+      >
+        <svg class="linea" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button
+        type="button"
+        class="flecha siguiente"
+        aria-label="Imagen siguiente"
+        (click)="siguiente()"
+      >
+        <svg class="linea" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    }
+  </div>
+
+  <!-- Al cambiar de imagen, el lector de pantalla lee la ficha nueva,
+       menos en el pase automático, para no interrumpir todo el rato -->
+  <div class="ficha">
+    <div [attr.aria-live]="enMarcha() ? 'off' : 'polite'">
+      <p class="categoria">{{ actual().categoria }}</p>
+      <h2 id="titulo-visor">{{ actual().titulo }}</h2>
+      <p>{{ actual().descripcion }}</p>
+      <p class="datos">{{ actual().fecha }}<br />Crédito: {{ actual().credito }}</p>
+    </div>
+    <div class="acciones">
+      <button
+        type="button"
+        class="favorita"
+        [class.marcada]="favoritos.esFavorita(actual().id)"
+        [attr.aria-pressed]="favoritos.esFavorita(actual().id)"
+        (click)="favoritos.alternar(actual().id)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3l2.8 5.8 6.2.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.2-.8z" />
+        </svg>
+        Favorita
+      </button>
+      <a [href]="actual().ficha" target="_blank" rel="noopener">Ficha original en la NASA</a>
+    </div>
+    <p class="ayuda d-none d-lg-block">
+      {{
+        hayVarias()
+          ? 'Con las flechas del teclado cambias de imagen y con Esc sales.'
+          : 'Con Esc sales.'
+      }}
+    </p>
+  </div>
+</dialog>

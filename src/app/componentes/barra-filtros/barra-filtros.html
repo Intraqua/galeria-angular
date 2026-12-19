@@ -1,0 +1,37 @@
+<div class="barra">
+  <div class="buscador" role="search">
+    <label for="busqueda">Buscar por título o descripción</label>
+    <input
+      id="busqueda"
+      type="search"
+      placeholder="Por ejemplo, huracán"
+      autocomplete="off"
+      [(ngModel)]="busqueda"
+    />
+  </div>
+
+  <div class="botones" role="group" aria-label="Filtrar las imágenes">
+    @for (opcion of opciones(); track opcion.nombre) {
+      <button
+        type="button"
+        [class.activo]="categoria() === opcion.nombre"
+        [style.--color]="colores[opcion.nombre]"
+        [attr.aria-pressed]="categoria() === opcion.nombre"
+        (click)="categoria.set(opcion.nombre)"
+      >
+        {{ opcion.nombre }} <span class="total">{{ opcion.total }}</span>
+      </button>
+    }
+    <button
+      type="button"
+      [class.activo]="soloFavoritas()"
+      [attr.aria-pressed]="soloFavoritas()"
+      (click)="soloFavoritas.set(!soloFavoritas())"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3l2.8 5.8 6.2.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.2-.8z" />
+      </svg>
+      Favoritas <span class="total">{{ totalFavoritas() }}</span>
+    </button>
+  </div>
+</div>

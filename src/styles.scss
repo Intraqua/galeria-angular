@@ -1,0 +1,68 @@
+// Estilos generales. Bootstrap (rejilla y utilidades) y la fuente Archivo
+// se cargan antes, desde angular.json.
+
+:root {
+  color-scheme: dark;
+  --fondo: #0c0d12;
+  --superficie: #171921;
+  --linea: #2b2e39;
+  --borde-control: #6d7386;
+  --texto: #f3f1ec;
+  --texto-suave: #b2b5c1;
+  --acento: #f4b84a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-y: scroll; // la barra siempre está, así la página no salta al filtrar
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: 'Archivo Variable', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+// Con el visor abierto, la página de detrás no se mueve
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 3px;
+}
+
+// Quien pide menos movimiento en su sistema ve la página sin animaciones
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

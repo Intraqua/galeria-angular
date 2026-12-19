@@ -1,0 +1,47 @@
+<div class="container-xl">
+  <app-barra-filtros
+    [opciones]="opciones"
+    [totalFavoritas]="favoritos.ids().length"
+    [(busqueda)]="busqueda"
+    [(categoria)]="categoria"
+    [(soloFavoritas)]="soloFavoritas"
+  />
+
+  <p #resultado class="resultado" role="status" tabindex="-1">
+    Mostrando {{ imagenesVisibles().length }} de {{ imagenes.length }} imágenes
+  </p>
+
+  <ul class="row g-3 g-sm-4">
+    @for (imagen of imagenesVisibles(); track imagen.id) {
+      <li class="col-6 col-md-4 col-lg-3">
+        <app-tarjeta-imagen
+          [imagen]="imagen"
+          [favorita]="favoritos.esFavorita(imagen.id)"
+          (ampliar)="abrirVisor($index)"
+          (alternarFavorita)="alternarFavorita(imagen.id, resultado)"
+        />
+      </li>
+    } @empty {
+      <li class="col-12 vacio">
+        @if (soloFavoritas() && favoritos.ids().length === 0) {
+          <h2>Todavía no tienes favoritas</h2>
+          <p>Pulsa la estrella de una imagen para guardarla aquí.</p>
+        } @else {
+          <h2>No hay ninguna imagen con esos filtros</h2>
+          <p>Prueba con otra palabra o quita algún filtro.</p>
+        }
+        <button type="button" (click)="quitarFiltros(); resultado.focus()">
+          Ver todas las imágenes
+        </button>
+      </li>
+    }
+  </ul>
+</div>
+
+@if (visorAbierto()) {
+  <app-visor
+    [imagenes]="imagenesVisor()"
+    [(indice)]="indiceVisor"
+    (cerrado)="cerrarVisor(resultado)"
+  />
+}

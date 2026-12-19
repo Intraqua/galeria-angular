@@ -1,0 +1,47 @@
+ul {
+  margin-bottom: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.resultado {
+  margin: 1.25rem 0 1.5rem;
+  color: var(--texto-suave);
+}
+
+.vacio {
+  padding-block: clamp(3rem, 10vw, 6rem);
+  text-align: center;
+
+  h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.5rem;
+    font-stretch: 112%;
+    font-weight: 620;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0 0 1.5rem;
+    color: var(--texto-suave);
+  }
+
+  button {
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 0;
+    border-radius: 2rem;
+    background: var(--texto);
+    color: var(--fondo);
+    font-weight: 600;
+
+    &:hover {
+      background: var(--acento);
+    }
+  }
+}
+
+// Recibe el foco por código, no con el tabulador
+.resultado:focus {
+  outline: none;
+}

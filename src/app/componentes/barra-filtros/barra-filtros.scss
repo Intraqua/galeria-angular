@@ -1,0 +1,94 @@
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.buscador {
+  flex: 1 1 15rem;
+  max-width: 24rem;
+
+  label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 1px solid var(--borde-control);
+    border-radius: 0.6rem;
+    background: var(--superficie);
+
+    &::placeholder {
+      color: var(--texto-suave);
+      opacity: 1;
+    }
+  }
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+button {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--borde-control);
+  border-radius: 2rem;
+  background: transparent;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+
+  &:hover {
+    border-color: var(--color, var(--acento));
+    background: var(--superficie);
+  }
+
+  // Cada categoría se enciende con su color, que llega desde la plantilla
+  &.activo {
+    border-color: var(--color, var(--acento));
+    background: var(--color, var(--acento));
+    color: var(--fondo);
+  }
+}
+
+.total {
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+
+  .activo & {
+    color: inherit;
+  }
+}
+
+svg {
+  width: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+
+  .activo & {
+    fill: currentColor;
+  }
+}
+
+// Con el contraste alto de Windows los colores no se ven: se marca con un borde
+@media (forced-colors: active) {
+  .activo {
+    outline: 3px solid Highlight;
+  }
+}

@@ -1,0 +1,28 @@
+<a class="saltar" href="#galeria" (click)="contenido.focus(); $event.preventDefault()">
+  Saltar a la galería
+</a>
+
+<header class="cabecera">
+  <div class="container-xl contenido">
+    <h1>{{ titulo }}</h1>
+    <p>
+      Imágenes de la NASA: planetas, nebulosas, la Tierra y misiones como el Apolo 11 o Artemis II.
+      Pulsa una para verla en grande.
+    </p>
+  </div>
+</header>
+
+<main #contenido id="galeria" tabindex="-1">
+  <app-galeria />
+</main>
+
+<footer class="pie">
+  <div class="container-xl">
+    <p>
+      Las imágenes proceden de
+      <a href="https://images.nasa.gov" target="_blank" rel="noopener">images.nasa.gov</a> y cada
+      una lleva su crédito. Este trabajo no está relacionado con la NASA ni cuenta con su respaldo.
+    </p>
+    <p>Actividad de Desarrollo de Aplicaciones en Red, hecha con Angular.</p>
+  </div>
+</footer>
